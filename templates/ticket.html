@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Your Ticket - Smart Queue{% endblock %}
+{% block content %}
+<section class="card ticket" id="ticket-card" data-id="{{ ticket['id'] }}">
+  <p class="muted">Your queue number</p>
+  <h1 class="big-number">{{ ticket['queue_number'] }}</h1>
+  <p>{{ ticket['name'] }} &middot; {{ ticket['service'] }}</p>
+
+  <div class="stats-row">
+    <div>
+      <span class="label">Status</span>
+      <strong id="t-status">{{ ticket['status']|upper }}</strong>
+    </div>
+    <div>
+      <span class="label">People ahead</span>
+      <strong id="t-ahead">-</strong>
+    </div>
+    <div>
+      <span class="label">Now serving</span>
+      <strong id="t-serving">-</strong>
+    </div>
+  </div>
+
+  <p class="muted small" id="t-message">Keep this page open. It updates automatically.</p>
+  <a href="{{ url_for('index') }}" class="btn secondary">Get another ticket</a>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/ticket.js') }}"></script>
+{% endblock %}

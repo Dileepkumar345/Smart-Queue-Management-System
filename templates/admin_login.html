@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Admin Login - Smart Queue{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Admin login</h1>
+  <form method="post" class="form">
+    <label>
+      Password
+      <input type="password" name="password" required autofocus>
+    </label>
+    <button type="submit" class="btn primary full">Log in</button>
+  </form>
+</section>
+{% endblock %}

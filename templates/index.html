@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card narrow">
+  <h1>Get your queue number</h1>
+  <p class="muted">Register below to receive a queue number and track it live.</p>
+
+  <form method="post" action="{{ url_for('register') }}" class="form">
+    <label>
+      Full name
+      <input name="name" required minlength="2" maxlength="60" placeholder="e.g. Ravi Kumar">
+    </label>
+    <label>
+      Phone number
+      <input name="phone" required placeholder="e.g. +919876543210" inputmode="tel">
+    </label>
+    <label>
+      Service
+      <select name="service" required>
+        <option value="" disabled selected>Choose a service</option>
+        {% for name in services %}
+          <option value="{{ name }}">{{ name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit" class="btn primary full">Generate queue number</button>
+  </form>
+</section>
+{% endblock %}

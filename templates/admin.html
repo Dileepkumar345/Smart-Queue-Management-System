@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - Smart Queue{% endblock %}
+{% block content %}
+<h1>Admin dashboard</h1>
+
+<div class="grid stats">
+  <div class="card stat"><span class="label">Waiting</span><strong id="s-waiting">0</strong></div>
+  <div class="card stat"><span class="label">Completed today</span><strong id="s-completed">0</strong></div>
+  <div class="card stat"><span class="label">Cancelled today</span><strong id="s-cancelled">0</strong></div>
+  <div class="card stat"><span class="label">Total today</span><strong id="s-total">0</strong></div>
+</div>
+
+<div class="grid two">
+  <section class="card">
+    <h2>Now serving</h2>
+    <div id="serving-box"></div>
+    <button id="next-btn" class="btn primary full">Call next customer</button>
+    <p id="admin-msg" class="muted small"></p>
+  </section>
+
+  <section class="card">
+    <h2>Waiting queue</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Name</th><th>Service</th><th>Phone</th><th>Time</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="waiting-body"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}
